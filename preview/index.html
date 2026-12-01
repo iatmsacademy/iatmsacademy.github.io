@@ -327,9 +327,12 @@ html[dir=rtl] .p-search input{padding:10px 16px 10px 44px}
 /* card: badge on image + details link */
 .prog-im{position:relative}
 .prog-im img{width:100%;aspect-ratio:9/5;object-fit:cover;display:block;background:#0b1f4b}
-.prog-badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(8,23,60,.88);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 10px}
+.p-grid{align-items:start}
+.prog-badge{position:absolute;top:10px;left:10px;background:rgba(8,23,60,.88);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 10px}
 .prog-tg{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--royal);font:inherit;font-size:14px;font-weight:800;padding:4px 0;cursor:pointer}
 .prog-tg:hover{text-decoration:underline}
+
+html[dir=rtl] .prog-badge{left:auto;right:10px}
 
 </style>
 </head>
@@ -758,7 +761,7 @@ window.__FL=FL;
 var grid=document.getElementById("grid"),bg=document.getElementById("bg"),one=document.getElementById("one"),cf=document.getElementById("cflag"),ph=document.getElementById("phone");var pf=document.getElementById("pflag");
 var rest=codes.filter(function(c){return c!=="sa"});
 (rest.concat(rest).concat(rest).concat(rest)).forEach(function(c){var i=new Image();i.alt="";i.src=FL[c];grid.appendChild(i)});
-cf.src=FL.sa;
+cf.src=FL.sa;if(pf)pf.src=FL.sa;
 function find(v){
   v=v.replace(/^0+/,"");
   var c=DIAL[v.slice(0,3)];

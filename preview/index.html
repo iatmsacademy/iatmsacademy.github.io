@@ -339,6 +339,14 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
 .hflags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:330px;margin:14px auto 0}
 .hflags img{width:22px;height:auto;aspect-ratio:4/3;border-radius:2px;opacity:.92}
 
+/* ---- program of study: searchable picker ---- */
+.prog-wrap{position:relative}
+.prog-list{position:absolute;z-index:60;inset-inline:0;top:calc(100% + 6px);max-height:min(48vh,300px);overflow:auto;background:#fff;border:1.5px solid #cdd5e4;border-radius:14px;box-shadow:0 14px 34px rgba(11,31,75,.18);padding:6px;text-align:start}
+.prog-opt{display:block;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.45}
+.prog-opt:hover,.prog-opt:focus-visible{background:#eef2fb;outline:none}
+.prog-opt.on{background:var(--navy);color:#fff}
+.prog-empty{padding:12px;font-size:14.5px;color:#6b7790}
+
 </style>
 </head>
 <body>
@@ -424,6 +432,23 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
       <option data-ar="واتساب" data-en="WhatsApp">واتساب</option><option data-ar="تيليجرام" data-en="Telegram">تيليجرام</option><option data-ar="تويتر" data-en="Twitter">تويتر</option><option data-ar="سناب شات" data-en="Snapchat">سناب شات</option>
       <option data-ar="من خلال أحد أعضاء الأكاديمية" data-en="Through an academy member">من خلال أحد أعضاء الأكاديمية</option><option>imo</option>
     </select></div>
+
+  <div class="f" data-f="name_en"><label for="name_en"><span data-ar="الاسم الكامل باللغة الإنجليزية" data-en="Full name in English">الاسم الكامل باللغة الإنجليزية</span> <span class="req">*</span></label>
+    <input type="text" id="name_en" name="name_en" class="ltr" dir="ltr" autocomplete="name"><div class="error" data-ar="من فضلك اكتب الاسم الكامل بالإنجليزية" data-en="Please enter your full name in English">من فضلك اكتب الاسم الكامل بالإنجليزية</div></div>
+
+  <div class="f" data-f="program"><label for="programSearch"><span data-ar="البرنامج الدراسي المطلوب التسجيل به" data-en="Program of study">البرنامج الدراسي المطلوب التسجيل به</span> <span class="req">*</span></label>
+    <div class="prog-wrap"><input type="text" id="programSearch" name="programSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="progList" aria-autocomplete="list" placeholder="اختر الدرجة أولاً، ثم ابحث عن البرنامج" data-ph-ar="اختر الدرجة أولاً، ثم ابحث عن البرنامج" data-ph-en="Choose a degree first, then search for the program"><input type="hidden" id="program" name="program"><div class="prog-list" id="progList" role="listbox" hidden></div></div>
+    <div class="hint" data-ar="البرامج تظهر حسب الدرجة التي اخترتها" data-en="Programs are filtered by the degree you choose">البرامج تظهر حسب الدرجة التي اخترتها</div>
+    <div class="error" data-ar="من فضلك اختر البرنامج الدراسي" data-en="Please choose your program of study">من فضلك اختر البرنامج الدراسي</div></div>
+
+  <div class="f" data-f="building"><label for="building"><span data-ar="رقم العمارة" data-en="Building number">رقم العمارة</span> <span class="opt" data-ar="(اختياري)" data-en="(optional)">(اختياري)</span></label>
+    <input type="text" id="building" name="building" autocomplete="off"></div>
+
+  <div class="f" data-f="address"><label for="address"><span data-ar="العنوان الكامل (الشارع – الحي – المدينة)" data-en="Full address (street, district, city)">العنوان الكامل (الشارع – الحي – المدينة)</span> <span class="opt" data-ar="(اختياري)" data-en="(optional)">(اختياري)</span></label>
+    <input type="text" id="address" name="address" autocomplete="street-address"></div>
+
+  <div class="f" data-f="landmark"><label for="landmark"><span data-ar="علامة مميزة بالقرب من المنزل" data-en="Landmark near the home">علامة مميزة بالقرب من المنزل</span> <span class="opt" data-ar="(اختياري)" data-en="(optional)">(اختياري)</span></label>
+    <input type="text" id="landmark" name="landmark" autocomplete="off"></div>
 
   <div class="hp" aria-hidden="true"><label>لا تملأ هذا الحقل<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
 
@@ -622,6 +647,116 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
 })();
 </script>
 
+<script>var PROGS={"dip": [["الدبلوم العالي في إدارة الأعمال", "Higher Diploma in Business Administration"], ["الدبلوم العالي في الموارد البشرية", "Higher Diploma in Human Resources"], ["الدبلوم العالي في الإدارة الاستراتيجية", "Higher Diploma in Strategic Management"], ["الدبلوم العالي في التدريب والتوجيه", "Higher Diploma in Training and Mentoring"], ["الدبلوم العالي في الإرشاد النفسي", "Higher Diploma in Psychological Counseling"], ["الدبلوم العالي في الإرشاد الأسري والتربوي", "Higher Diploma in Family and Educational Counseling"], ["الدبلوم العالي في الصحة النفسية", "Higher Diploma in Mental Health"], ["الدبلوم العالي في التربية الخاصة", "Higher Diploma in Special Education"], ["الدبلوم العالي في إدارة المشروعات", "Higher Diploma in Project Management"], ["الدبلوم العالي في التسويق", "Higher Diploma in Marketing"], ["الدبلوم العالي في القانون", "Higher Diploma in Law"], ["الدبلوم العالي في العلاقات العامة والتسويق", "Higher Diploma in Public Relations and Marketing"], ["الدبلوم العالي في إدارة الجودة", "Higher Diploma in Quality Management"], ["الدبلوم العالي في السلامة والصحة المهنية", "Higher Diploma in Occupational Safety and Health"], ["الدبلوم العالي في تعديل السلوك", "Higher Diploma in Behavior Modification"], ["الدبلوم العالي في تقنيات التدريس الحديثة", "Higher Diploma in Modern Teaching Techniques"], ["الدبلوم العالي في التمريض (دراسة بحثية)", "Higher Diploma in Nursing (Research Track)"], ["الدبلوم العالي في إدارة العمليات", "Higher Diploma in Operations Management"], ["الدبلوم العالي في إدارة المستشفيات", "Higher Diploma in Hospital Management"], ["الدبلوم العالي في إدارة المبيعات", "Higher Diploma in Sales Management"], ["الدبلوم العالي في العلاج المعرفي السلوكي", "Higher Diploma in Cognitive Behavioral Therapy"], ["الدبلوم العالي في رياض الأطفال", "Higher Diploma in Early Childhood Education"], ["الدبلوم العالي في التخاطب والتوحد", "Higher Diploma in Speech Therapy and Autism"], ["الدبلوم العالي في الجودة الشاملة", "Higher Diploma in Total Quality Management"], ["الدبلوم العالي في الإدارة المالية", "Higher Diploma in Financial Management"], ["الدبلوم العالي في المحاسبة", "Higher Diploma in Accounting"], ["الدبلوم العالي في المراجعة المالية", "Higher Diploma in Financial Auditing"], ["الدبلوم العالي في الكوتشينج", "Higher Diploma in Coaching"], ["الدبلوم العالي في الصحافة والإعلام", "Higher Diploma in Journalism and Media"], ["الدبلوم العالي في الرياضيات", "Higher Diploma in Mathematics"], ["الدبلوم العالي في الأمن السيبراني", "Higher Diploma in Cybersecurity"], ["الدبلوم العالي في التكنولوجيا التعليمية", "Higher Diploma in Educational Technology"], ["الدبلوم العالي في الذكاء الاصطناعي", "Higher Diploma in Artificial Intelligence"], ["الدبلوم العالي في علم النفس", "Higher Diploma in Psychology"], ["الدبلوم العالي في الاقتصاد المنزلي", "Higher Diploma in Home Economics"], ["الدبلوم العالي في العلوم التربوية", "Higher Diploma in Educational Sciences"]], "bach": [["البكالوريوس في إدارة الأعمال", "Bachelor's in Business Administration"], ["البكالوريوس في الموارد البشرية", "Bachelor's in Human Resources"], ["البكالوريوس في الإدارة الاستراتيجية", "Bachelor's in Strategic Management"], ["البكالوريوس في التدريب والتوجيه", "Bachelor's in Training and Mentoring"], ["البكالوريوس في الارشاد النفسي", "Bachelor's in Psychological Counseling"], ["البكالوريوس في الارشاد الأسري والتربوي", "Bachelor's in Family and Educational Counseling"], ["البكالوريوس في الصحة النفسية", "Bachelor's in Mental Health"], ["البكالوريوس في التربية الخاصة", "Bachelor's in Special Education"], ["البكالوريوس في إدارة المشروعات", "Bachelor's in Project Management"], ["البكالوريوس في التسويق", "Bachelor's in Marketing"], ["البكالوريوس في القانون", "Bachelor's in Law"], ["البكالوريوس في العلاقات العامة والتسويق", "Bachelor's in Public Relations and Marketing"], ["البكالوريوس في إدارة الجودة", "Bachelor's in Quality Management"], ["البكالوريوس في السلامة والصحة المهنية", "Bachelor's in Occupational Safety and Health"], ["البكالوريوس في تعديل السلوك", "Bachelor's in Behavior Modification"], ["البكالوريوس في تقنيات التدريس الحديثة", "Bachelor's in Modern Teaching Techniques"], ["البكالوريوس في التمريض (دراسة بحثية)", "Bachelor's in Nursing (Research Track)"], ["البكالوريوس في إدارة العمليات", "Bachelor's in Operations Management"], ["البكالوريوس في إدارة المستشفيات", "Bachelor's in Hospital Management"], ["البكالوريوس في إدارة المبيعات", "Bachelor's in Sales Management"], ["البكالوريوس في العلاج المعرفي السلوكي", "Bachelor's in Cognitive Behavioral Therapy"], ["البكالوريوس في رياض الأطفال", "Bachelor's in Early Childhood Education"], ["البكالوريوس في التخاطب والتوحد", "Bachelor's in Speech Therapy and Autism"], ["البكالوريوس في الجودة الشاملة", "Bachelor's in Total Quality Management"], ["البكالوريوس في الادارة المالية", "Bachelor's in Financial Management"], ["البكالوريوس في المحاسبة", "Bachelor's in Accounting"], ["البكالوريوس في المراجعة المالية", "Bachelor's in Financial Auditing"], ["البكالوريوس في الكوتشينج", "Bachelor's in Coaching"], ["البكالوريوس في الصحافة والاعلام", "Bachelor's in Journalism and Media"], ["البكالوريوس في الرياضيات", "Bachelor's in Mathematics"], ["البكالوريوس في الأمن السيبراني", "Bachelor's in Cybersecurity"], ["البكالوريوس في التكنولوجية التعليمية", "Bachelor's in Educational Technology Systems"], ["البكالوريوس في الذكاء الاصطناعي", "Bachelor's in Artificial Intelligence"], ["البكالوريوس في علم النفس", "Bachelor's in Psychology"], ["البكالوريوس في الاقتصاد المنزلي", "Bachelor's in Home Economics"], ["البكالوريوس في العلوم التربوية", "Bachelor's in Educational Sciences"]], "mast": [["الأمن السيبراني", "Cybersecurity"], ["الاتصال المؤسسي والعلاقات العامة", "Corporate Communication and Public Relations"], ["التعليم الإلكتروني وتصميم المناهج الرقمية", "E-Learning and Digital Curriculum Design"], ["تحليل البيانات", "Data Analysis"], ["ريادة الأعمال والابتكار", "Entrepreneurship and Innovation"], ["التغذية والصحة المجتمعية", "Nutrition and Community Health"], ["الذكاء العاطفي ومهارات التواصل", "Emotional Intelligence and Communication Skills"], ["التكنولوجيا التعليمية", "Educational Technology"], ["الصحافة والإعلام", "Journalism and Media"], ["قانون العمل والعلاقات العمالية", "Labor Law and Labor Relations"], ["مهارات الحياة والتكيف النفسي", "Life Skills and Psychological Adjustment"], ["ريادة الأعمال الرقمية", "Digital Entrepreneurship"], ["التكنولوجيا التعليمية في التعليم عن بُعد", "Educational Technology in Distance Learning"], ["التمريض (دراسة بحثية)", "Nursing (Research Track)"], ["إدارة المبيعات", "Sales Management"], ["تعديل السلوك", "Behavior Modification"], ["التسويق الرقمي", "Digital Marketing"], ["تصميم الحقائب التدريبية", "Training Package Design"], ["إدارة التغيير المؤسسي", "Organizational Change Management"], ["التربية الخاصة", "Special Education"], ["القيادة والإدارة الاستراتيجية", "Leadership and Strategic Management"], ["العلوم التربوية", "Educational Sciences"], ["علم النفس الإيجابي", "Positive Psychology"], ["المراجعة المالية", "Financial Auditing"], ["الإدارة التربوية", "Educational Administration"], ["القانون الإداري", "Administrative Law"], ["المحاسبة الإدارية", "Managerial Accounting"], ["التخطيط الاستراتيجي", "Strategic Planning"], ["التحليل السلوكي التطبيقي (ABA)", "Applied Behavior Analysis (ABA)"], ["التكنولوجيا التعليمية والتقنيات التدريبية", "Educational Technology and Training Techniques"], ["الاقتصاد وإدارة الأعمال", "Economics and Business Administration"], ["الإرشاد النفسي", "Psychological Counseling"], ["الإحصاء وتحليل البيانات التربوية", "Statistics and Educational Data Analysis"], ["الصحة النفسية", "Mental Health"], ["المحاسبة", "Accounting"], ["تقنيات التدريس الحديثة", "Modern Teaching Techniques"], ["إدارة المخاطر الطبية", "Medical Risk Management"], ["إدارة الوقت والإنتاجية", "Time Management and Productivity"], ["التسويق بالمحتوى", "Content Marketing"], ["التحرير الصحفي والكتابة الإبداعية", "Journalistic Editing and Creative Writing"], ["السلامة والصحة المهنية", "Occupational Safety and Health"], ["التمويل والاستثمار", "Finance and Investment"], ["صناعة المحتوى المرئي", "Visual Content Production"], ["إدارة المنصات الإلكترونية", "Digital Platform Management"], ["الموارد البشرية", "Human Resources"], ["الصحة العامة", "Public Health"], ["اللغة الإنجليزية للأعمال", "Business English"], ["تدريب المدربين (TOT)", "Training of Trainers (TOT)"], ["إدارة الأعمال", "Business Administration"], ["الإرشاد الأسري والتربوي", "Family and Educational Counseling"], ["تصميم تجربة المستخدم (UX/UI)", "User Experience Design (UX/UI)"], ["الإدارة المالية", "Financial Management"], ["الترجمة التحريرية", "Written Translation"], ["العلاقات العامة والإعلام الرقمي", "Public Relations and Digital Media"], ["التجارة الإلكترونية", "E-Commerce"], ["الحوسبة السحابية", "Cloud Computing"], ["العلاقات الأسرية والإرشاد الزواجي", "Family Relations and Marital Counseling"], ["البرمجة وتطوير التطبيقات", "Programming and Application Development"]], "phd": [["الدكتوراه في إدارة الأعمال", "PhD in Business Administration"], ["الدكتوراه في الموارد البشرية", "PhD in Human Resources"], ["الدكتوراه في الإدارة الاستراتيجية", "PhD in Strategic Management"], ["الدكتوراه في التدريب والتوجيه", "PhD in Training and Mentoring"], ["الدكتوراه في الإرشاد النفسي", "PhD in Psychological Counseling"], ["الدكتوراه في الإرشاد الأسري والتربوي", "PhD in Family and Educational Counseling"], ["الدكتوراه في الصحة النفسية", "PhD in Mental Health"], ["الدكتوراه في التربية الخاصة", "PhD in Special Education"], ["الدكتوراه في إدارة المشروعات", "PhD in Project Management"], ["الدكتوراه في التسويق", "PhD in Marketing"], ["الدكتوراه في القانون", "PhD in Law"], ["الدكتوراه في العلاقات العامة والتسويق", "PhD in Public Relations and Marketing"], ["الدكتوراه في إدارة الجودة", "PhD in Quality Management"], ["الدكتوراه في السلامة والصحة المهنية", "PhD in Occupational Safety and Health"], ["الدكتوراه في تعديل السلوك", "PhD in Behavior Modification"], ["الدكتوراه في تقنيات التدريس الحديثة", "PhD in Modern Teaching Techniques"], ["الدكتوراه في التمريض (دراسة بحثية)", "PhD in Nursing (Research Track)"], ["الدكتوراه في إدارة العمليات", "PhD in Operations Management"], ["الدكتوراه في إدارة المستشفيات", "PhD in Hospital Management"], ["الدكتوراه في إدارة المبيعات", "PhD in Sales Management"], ["الدكتوراه في العلاج المعرفي السلوكي", "PhD in Cognitive Behavioral Therapy"], ["الدكتوراه في رياض الأطفال", "PhD in Early Childhood Education"], ["الدكتوراه في التخاطب والتوحد", "PhD in Speech Therapy and Autism"], ["الدكتوراه في الجودة الشاملة", "PhD in Total Quality Management"], ["الدكتوراه في الادارة المالية", "PhD in Financial Management"], ["الدكتوراه في المحاسبة", "PhD in Accounting"], ["الدكتوراه في المراجعة المالية", "PhD in Financial Auditing"], ["الدكتوراه في الكوتشينج", "PhD in Coaching"], ["الدكتوراه في الصحافة والاعلام", "PhD in Journalism and Media"], ["الدكتوراه في الرياضيات", "PhD in Mathematics"], ["الدكتوراه في الأمن السيبراني", "PhD in Cybersecurity"], ["الدكتوراه في النظم التكنولوجية التعليمية", "PhD in Educational Technology Systems"], ["الدكتوراه في الذكاء الاصطناعي", "PhD in Artificial Intelligence"], ["الدكتوراه في علم النفس", "PhD in Psychology"], ["الدكتوراه في الاقتصاد المنزلي", "PhD in Home Economics"], ["الدكتوراه في العلوم التربوية", "PhD in Educational Sciences"]]};</script>
+<script>
+(function(){
+  var form=document.getElementById('form');
+  var search=document.getElementById('programSearch'),
+      hidden=document.getElementById('program'),
+      list=document.getElementById('progList');
+  if(!form||!search||!hidden||!list||!window.PROGS)return;
+
+  var chosen=null, open=false, hits=[];
+
+  function lang(){return document.documentElement.lang==='en'?'en':'ar'}
+  function degree(){
+    var c=form.querySelector('input[name="degree"]:checked');
+    return c?c.value:'';
+  }
+  var KEY={'دبلوم':'dip','بكالوريوس':'bach','ماجستير':'mast','دكتوراه':'phd'};
+  function pool(){var k=KEY[degree()];return (k&&PROGS[k])?PROGS[k]:[]}
+  function norm(s){
+    return (s||'').toString().toLowerCase()
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064a')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/[\u064B-\u0652\u0670]/g,'')
+      .replace(/\s+/g,' ').trim();
+  }
+  function lbl(p){return lang()==='en'?p[1]:p[0]}
+
+  function close(){
+    list.hidden=true; open=false; search.setAttribute('aria-expanded','false');
+  }
+  function paint(){
+    var ps=pool(), l=lang(), q=norm(search.value);
+    list.innerHTML=''; hits=[];
+    if(!ps.length){
+      var d=document.createElement('div');
+      d.className='prog-empty';
+      d.textContent=(l==='en'?'Choose a degree first':'اختر الدرجة أولاً');
+      list.appendChild(d);
+    }else{
+      for(var i=0;i<ps.length;i++){
+        if(!q || norm(ps[i][0]).indexOf(q)>=0 || norm(ps[i][1]).indexOf(q)>=0)hits.push(ps[i]);
+      }
+      if(!hits.length){
+        var e=document.createElement('div');
+        e.className='prog-empty';
+        e.textContent=(l==='en'?'No matching programs':'لا توجد نتائج مطابقة');
+        list.appendChild(e);
+      }else{
+        hits.forEach(function(p){
+          var b=document.createElement('button');
+          b.type='button'; b.className='prog-opt'; b.setAttribute('role','option');
+          b.textContent=lbl(p);
+          if(chosen && chosen[0]===p[0])b.className+=' on';
+          b.addEventListener('mousedown',function(ev){ev.preventDefault();pick(p)});
+          b.addEventListener('click',function(ev){ev.preventDefault();pick(p)});
+          list.appendChild(b);
+        });
+      }
+    }
+    list.hidden=false; open=true; search.setAttribute('aria-expanded','true');
+  }
+  function pick(p){
+    chosen=p; hidden.value=p[0]; search.value=lbl(p);
+    var g=form.querySelector('[data-f="program"]');
+    if(g)g.classList.remove('bad');
+    close();
+  }
+  function reset(){
+    chosen=null; hidden.value=''; search.value=''; hits=[]; close();
+  }
+
+  search.addEventListener('focus',paint);
+  search.addEventListener('click',function(){if(!open)paint()});
+  search.addEventListener('input',function(){
+    if(chosen){chosen=null;hidden.value='';}
+    paint();
+  });
+  search.addEventListener('blur',function(){setTimeout(close,140)});
+  search.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close();return}
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(hits.length)pick(hits[0]);
+      return;
+    }
+    if(e.key==='ArrowDown'&&open){e.preventDefault();var f=list.querySelector('.prog-opt');if(f)f.focus()}
+  });
+  list.addEventListener('keydown',function(e){
+    var opts=[].slice.call(list.querySelectorAll('.prog-opt'));
+    var i=opts.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&i<opts.length-1){e.preventDefault();opts[i+1].focus()}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(i>0)opts[i-1].focus();else search.focus()}
+    else if(e.key==='Escape'){close();search.focus()}
+  });
+
+  [].slice.call(form.querySelectorAll('input[name="degree"]')).forEach(function(r){
+    r.addEventListener('change',function(){reset()});
+  });
+
+  var lb=document.getElementById('langBtn');
+  if(lb)lb.addEventListener('click',function(){
+    setTimeout(function(){if(chosen)search.value=lbl(chosen)},0);
+  });
+  document.addEventListener('click',function(e){
+    if(open && !list.contains(e.target) && e.target!==search)close();
+  });
+})();
+</script>
+
 <script>
 /* ===== إعدادات: استبدل القيم التالية بعد إنشاء Google Form ===== */
 var CONFIG = {
@@ -634,7 +769,12 @@ var CONFIG = {
     email:       "entry.1420104467",
     country:     "entry.323778916",
     nationality: "entry.630261271",
-    source:      "entry.1131624721"
+    source:      "entry.1131624721",
+    name_en:     "entry.241721194",
+    program:     "entry.1713160181",
+    building:    "entry.1576839737",
+    address:     "entry.1357831372",
+    landmark:    "entry.1551219075"
   }
 };
 /* ============================================================ */
@@ -651,7 +791,9 @@ var CONFIG = {
     degree:function(v){return !!v},
     email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)},
     country:function(v){return v.length>1},
-    nationality:function(v){return v.length>1}
+    nationality:function(v){return v.length>1},
+    name_en:function(v){return v.length>1},
+    program:function(v){return v.length>1}
   };
   function toLatinDigits(s){return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776})}
   ["phone"].forEach(function(n){form.elements[n].addEventListener("input",function(e){e.target.value=toLatinDigits(e.target.value).replace(/[\s\-+]/g,"")})});

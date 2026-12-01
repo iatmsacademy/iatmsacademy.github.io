@@ -336,6 +336,8 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
 
 /* the original hero flag element is not part of this design; the phone field carries its own chip */
 #cflag{display:none}
+.hflags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:330px;margin:14px auto 0}
+.hflags img{width:22px;height:auto;aspect-ratio:4/3;border-radius:2px;opacity:.92}
 
 </style>
 </head>
@@ -365,6 +367,7 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
       <a class="btn btn-ghost" href="#" data-nav="programs"><span data-ar="استكشف البرامج" data-en="Explore programs">استكشف البرامج</span></a>
     </div>
     <div class="trust"><span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><i data-ar="دراسة أونلاين بالكامل" data-en="Fully online study" style="font-style:normal">دراسة أونلاين بالكامل</i></span><span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><i data-ar="محاضرات مسجلة" data-en="Recorded lectures" style="font-style:normal">محاضرات مسجلة</i></span><span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><i data-ar="الحضور من أي مكان" data-en="Attend from anywhere" style="font-style:normal">الحضور من أي مكان</i></span><span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><i data-ar="شهادة وكشف درجات" data-en="Certificate and transcript" style="font-style:normal">شهادة وكشف درجات</i></span></div>
+    <div class="hflags" id="hflags" aria-hidden="true"></div>
     <img class="cflag" id="cflag" alt="العلم">
   </div>
 </header>
@@ -764,7 +767,7 @@ window.__FL=FL;
 var grid=document.getElementById("grid"),bg=document.getElementById("bg"),one=document.getElementById("one"),cf=document.getElementById("cflag"),ph=document.getElementById("phone");var pf=document.getElementById("pflag");
 var rest=codes.filter(function(c){return c!=="sa"});
 (rest.concat(rest).concat(rest).concat(rest)).forEach(function(c){var i=new Image();i.alt="";i.src=FL[c];grid.appendChild(i)});
-cf.src=FL.sa;if(pf)pf.src=FL.sa;
+cf.src=FL.sa;if(pf)pf.src=FL.sa;(function(){var hf=document.getElementById("hflags");if(!hf)return;codes.forEach(function(c){var im=new Image();im.alt="";im.src=FL[c];hf.appendChild(im)})})();
 function find(v){
   v=v.replace(/^0+/,"");
   var c=DIAL[v.slice(0,3)];

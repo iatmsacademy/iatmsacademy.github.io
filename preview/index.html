@@ -363,6 +363,31 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
 .prog-opt.on{background:var(--navy);color:#fff}
 .prog-empty{padding:12px;font-size:14.5px;color:#6b7790}
 
+/* ===== السعر وخطة الدفع ===== */
+.plan{background:#f5f8fe;border:1.5px solid #dbe4f5;border-radius:14px;padding:14px}
+.plan[hidden]{display:none}
+.plan .lbl{margin-bottom:10px}
+.plan-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.plan-price .pp-l{font-size:13.5px;color:#6b7790}
+.plan-price .pp-v{font-size:26px;font-weight:800;color:var(--navy);line-height:1.2}
+.plan-price .pp-a{font-size:14px;color:#4a5a7a}
+.plan-cur{min-width:130px}
+.plan-cur label{font-size:13px;margin-bottom:3px;font-weight:600}
+.plan-cur select{min-height:42px;font-size:15px;padding:6px 10px}
+.plan-opts{display:grid;gap:10px}
+.plan-opts label{margin:0;font-weight:600;cursor:pointer;display:block}
+.plan-opts input{position:absolute;opacity:0;pointer-events:none}
+.plan-opts .po{display:block;border:1.5px solid #cdd5e4;border-radius:12px;padding:11px 13px;background:#fff}
+.plan-opts input:checked+.po{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset;background:#eef3ff}
+.plan-opts input:focus-visible+.po{box-shadow:0 0 0 3px rgba(19,48,110,.3)}
+.po b{display:block;font-size:16px}
+.po i{display:block;font-style:normal;font-weight:400;font-size:14px;color:#4a5a7a;margin-top:2px}
+.po .tag{display:inline-block;background:#e7f6ec;color:#17803d;border-radius:8px;padding:1px 8px;font-size:12.5px;font-weight:700;margin-inline-start:6px}
+.plan-note{font-size:13px;color:#6b7790;margin-top:10px}
+.plan-tam{margin-top:10px;font-size:14px}
+.plan-tam a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none}
+.plan-na{font-size:15px;color:#4a5a7a}
+.f.bad .plan{border-color:var(--err)}
 </style>
 </head>
 <body>
@@ -436,6 +461,22 @@ Leeds International University</div>
       <label><input type="radio" name="degree" value="ماجستير"><span data-ar="ماجستير" data-en="Master's">ماجستير</span></label>
       <label><input type="radio" name="degree" value="دكتوراه"><span data-ar="دكتوراه" data-en="Doctorate">دكتوراه</span></label>
     </div><div class="error" data-ar="من فضلك اختر الدرجة" data-en="Please select a degree">من فضلك اختر الدرجة</div></div>
+
+  <div class="f plan" data-f="plan" id="planBox" hidden>
+    <div class="lbl"><span data-ar="السعر وطريقة الدفع" data-en="Price and payment plan">السعر وطريقة الدفع</span> <span class="req" id="planReq">*</span></div>
+    <div id="planPrice">
+      <div class="plan-top">
+        <div class="plan-price"><div class="pp-l" data-ar="سعر البرنامج" data-en="Program price">سعر البرنامج</div><div class="pp-v" id="ppV"></div><div class="pp-a" id="ppA"></div></div>
+        <div class="plan-cur"><label for="curSel" data-ar="العملة" data-en="Currency">العملة</label><select id="curSel"></select></div>
+      </div>
+      <div class="plan-opts" id="planOpts" role="radiogroup"></div>
+      <div class="plan-tam" id="planTam" hidden></div>
+      <div class="plan-note" id="planNote"></div>
+    </div>
+    <div class="plan-na" id="planNA" hidden data-ar="سعر هذه الدرجة سيُحدَّد من المستشار عند التواصل معك." data-en="Your advisor will confirm the price for this degree when they contact you.">سعر هذه الدرجة سيُحدَّد من المستشار عند التواصل معك.</div>
+    <input type="hidden" id="plan" name="plan">
+    <div class="error" data-ar="من فضلك اختر طريقة الدفع" data-en="Please choose a payment option">من فضلك اختر طريقة الدفع</div>
+  </div>
 
   <div class="f" data-f="email"><label for="email"><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span> <span class="req">*</span></label>
     <input type="email" id="email" name="email" class="ltr" dir="ltr" autocomplete="email"><div class="error" data-ar="اكتب بريدًا إلكترونيًا صحيحًا" data-en="Please enter a valid email address">اكتب بريدًا إلكترونيًا صحيحًا</div></div>
@@ -794,7 +835,8 @@ var CONFIG = {
     program:     "entry.1713160181",
     building:    "entry.1576839737",
     address:     "entry.1357831372",
-    landmark:    "entry.1551219075"
+    landmark:    "entry.1551219075",
+    plan:        "entry.434805890"
   }
 };
 /* ============================================================ */
@@ -813,7 +855,8 @@ var CONFIG = {
     country:function(v){return v.length>1},
     nationality:function(v){return v.length>1},
     name_en:function(v){return v.length>1},
-    program:function(v){return v.length>1}
+    program:function(v){return v.length>1},
+    plan:function(v){return window.__planRule?window.__planRule(v):true}
   };
   function toLatinDigits(s){return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776})}
   ["phone"].forEach(function(n){form.elements[n].addEventListener("input",function(e){e.target.value=toLatinDigits(e.target.value).replace(/[\s\-+]/g,"")})});
@@ -917,6 +960,127 @@ var CONFIG = {
   });
 })();
 </script>
+<script>
+/* ===== السعر وخطة الدفع: كل ما يُضبط يدويًا في PLAN_CONFIG ===== */
+var PLAN_CONFIG = {
+  BASE_CURRENCY: "SAR",
+  PRICES: { "دبلوم": null, "بكالوريوس": 13000, "ماجستير": 6000, "دكتوراه": 8500 }, /* دبلوم: null = لم يُحدَّد سعره بعد. اكتب الرقم بالريال هنا */
+  CASH_DISCOUNT: 1000,         /* خصم الكاش بالريال */
+  TAMARA_URL: "",              /* ضع رابط تمارا هنا ليظهر الزر */
+  OFFERS: [                    /* on:true لتفعيل العرض. n = عدد الدفعات */
+    { id: "cash",   type: "cash",   on: true },
+    { id: "inst4",  type: "inst",   n: 4,  on: true },
+    { id: "tamara", type: "tamara", on: true },
+    { id: "inst10", type: "inst",   n: 10, on: false }
+  ],
+  FX_URL: "https://open.er-api.com/v6/latest/SAR"
+};
+(function(){
+  var C=PLAN_CONFIG,form=document.getElementById("form");
+  if(!form)return;
+  var box=document.getElementById("planBox"),optsEl=document.getElementById("planOpts"),hid=document.getElementById("plan"),
+      sel=document.getElementById("curSel"),ppV=document.getElementById("ppV"),ppA=document.getElementById("ppA"),
+      note=document.getElementById("planNote"),tam=document.getElementById("planTam"),na=document.getElementById("planNA"),
+      priceEl=document.getElementById("planPrice"),req=document.getElementById("planReq");
+  function lang(){return document.documentElement.lang==="en"?"en":"ar"}
+  var CURS=["SAR","AED","KWD","QAR","BHD","OMR","JOD","EGP","IQD","LYD","TND","DZD","MAD","SDG","YER","SYP","LBP","USD","EUR","GBP","TRY"];
+  var TZ={"Asia/Riyadh":"SAR","Asia/Dubai":"AED","Asia/Muscat":"OMR","Asia/Kuwait":"KWD","Asia/Qatar":"QAR","Asia/Bahrain":"BHD","Asia/Amman":"JOD","Africa/Cairo":"EGP","Asia/Baghdad":"IQD","Africa/Tripoli":"LYD","Africa/Tunis":"TND","Africa/Algiers":"DZD","Africa/Casablanca":"MAD","Africa/Khartoum":"SDG","Asia/Aden":"YER","Asia/Damascus":"SYP","Asia/Beirut":"LBP","Europe/London":"GBP","Europe/Istanbul":"TRY"};
+  var REG={SA:"SAR",AE:"AED",OM:"OMR",KW:"KWD",QA:"QAR",BH:"BHD",JO:"JOD",EG:"EGP",IQ:"IQD",LY:"LYD",TN:"TND",DZ:"DZD",MA:"MAD",SD:"SDG",YE:"YER",SY:"SYP",LB:"LBP",GB:"GBP",TR:"TRY",US:"USD",CA:"USD",DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",BE:"EUR",AT:"EUR",IE:"EUR"};
+  var DIAL={"966":"SAR","971":"AED","968":"OMR","965":"KWD","974":"QAR","973":"BHD","962":"JOD","20":"EGP","964":"IQD","218":"LYD","216":"TND","213":"DZD","212":"MAD","249":"SDG","967":"YER","963":"SYP","961":"LBP","44":"GBP","90":"TRY","1":"USD"};
+  function detect(){
+    try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if(TZ[tz])return TZ[tz];
+      if(/^America\//.test(tz))return "USD";
+      if(/^Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Dublin|Lisbon|Athens|Helsinki)$/.test(tz))return "EUR";
+    }catch(e){}
+    try{var m=/-([A-Z]{2})$/.exec(navigator.language||"");if(m&&REG[m[1]])return REG[m[1]]}catch(e){}
+    return "SAR";
+  }
+  var rates=null,fxDate="",cur=detect(),manual=false,choice="",degree="";
+  /* أسعار الصرف: مصدر حي، ويُحفظ يومًا. لا توجد أسعار مخترعة */
+  function loadFx(){
+    var cached=null;
+    try{cached=JSON.parse(localStorage.getItem("iatms-fx")||"null")}catch(e){}
+    if(cached&&cached.rates){rates=cached.rates;fxDate=cached.date||""}
+    if(cached&&Date.now()-cached.t<12*3600*1000){render();return}
+    if(!window.fetch){render();return}
+    fetch(C.FX_URL).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.result==="success"&&j.rates){
+        rates=j.rates;fxDate=(j.time_last_update_utc||"").slice(5,16);
+        try{localStorage.setItem("iatms-fx",JSON.stringify({t:Date.now(),rates:rates,date:fxDate}))}catch(e){}
+      }
+    }).catch(function(){}).then(render);
+  }
+  function avail(){return CURS.filter(function(c){return c==="SAR"||(rates&&rates[c])})}
+  function nf(n,c,l){
+    var d=(c==="SAR")?0:(n<100?1:0);
+    try{return new Intl.NumberFormat(l==="ar"?"ar-EG-u-nu-latn":"en-US",{maximumFractionDigits:d,minimumFractionDigits:0}).format(n)}catch(e){return String(Math.round(n))}
+  }
+  function cname(c,l){try{return new Intl.DisplayNames([l==="ar"?"ar":"en"],{type:"currency"}).of(c)+" ("+c+")"}catch(e){return c}}
+  function sar(n,l){return nf(n,"SAR",l)+(l==="ar"?" ر.س":" SAR")}
+  function conv(n,l){
+    if(cur==="SAR"||!rates||!rates[cur])return "";
+    var v=Math.round(n*rates[cur]*(rates[cur]*n>=100?1:10))/(rates[cur]*n>=100?1:10);
+    return '<bdi dir="ltr">≈ '+nf(v,cur,l)+" "+cur+'</bdi>';
+  }
+  function amt(n,l){var c=conv(n,l);return sar(n,l)+(c?'<span class="ap"> '+c+'</span>':"")}
+  function T(ar,en,l){return l==="ar"?ar:en}
+  function offers(){return C.OFFERS.filter(function(o){return o.on})}
+  function price(){return C.PRICES[degree]}
+  function planText(o,p){
+    if(o.type==="cash")return "كاش | "+(p-C.CASH_DISCOUNT)+" ريال بعد خصم "+C.CASH_DISCOUNT+" ريال (السعر "+p+")";
+    if(o.type==="inst")return "تقسيط "+o.n+" دفعات | "+o.n+" × "+Math.round(p/o.n*100)/100+" ريال (الإجمالي "+p+")";
+    return "تمارا | "+p+" ريال";
+  }
+  function render(){
+    var l=lang(),p=price(),has=degree&&(degree in C.PRICES);
+    box.hidden=!has;
+    if(!has)return;
+    var ok=(typeof p==="number");
+    priceEl.hidden=!ok;na.hidden=ok;req.hidden=!ok;
+    if(!ok){hid.value="";return}
+    /* العملات */
+    var av=avail();if(av.indexOf(cur)<0)cur="SAR";
+    sel.innerHTML=av.map(function(c){return '<option value="'+c+'"'+(c===cur?" selected":"")+'>'+cname(c,l)+'</option>'}).join("");
+    ppV.textContent=sar(p,l);
+    var a=conv(p,l);ppA.innerHTML=a;ppA.hidden=!a;
+    /* الخيارات */
+    var h="";
+    offers().forEach(function(o){
+      var t,s,tag="";
+      if(o.type==="cash"){t=T("دفع كاش","Pay in full (cash)",l);tag='<span class="tag">'+T("خصم "+sar(C.CASH_DISCOUNT,l),"Save "+sar(C.CASH_DISCOUNT,l),l)+'</span>';s=T("المبلغ: ","Total: ",l)+amt(p-C.CASH_DISCOUNT,l)}
+      else if(o.type==="inst"){t=T("تقسيط على "+o.n+" دفعات","Pay in "+o.n+" installments",l);s=o.n+" × "+amt(p/o.n,l)}
+      else{t=T("تمارا","Tamara",l);s=T("قسّم المبلغ عبر تمارا","Split the payment with Tamara",l)}
+      h+='<label><input type="radio" name="planopt" value="'+o.id+'"'+(o.id===choice?" checked":"")+'><span class="po"><b>'+t+tag+'</b><i>'+s+'</i></span></label>';
+    });
+    optsEl.innerHTML=h;
+    var o=offers().filter(function(x){return x.id===choice})[0];
+    if(!o)choice="";
+    hid.value=o?planText(o,p):"";
+    tam.hidden=!(o&&o.type==="tamara");
+    if(!tam.hidden){
+      tam.innerHTML=C.TAMARA_URL
+        ? '<a href="'+C.TAMARA_URL+'" target="_blank" rel="noopener">'+T("الدفع عبر تمارا","Pay with Tamara",l)+'</a>'
+        : T("سيتواصل معك المستشار لإكمال الدفع عبر تمارا.","Your advisor will contact you to complete payment with Tamara.",l);
+    }
+    note.textContent=(cur==="SAR"?"":T("المبالغ بالعملات الأخرى تقريبية حسب سعر الصرف الحالي"+(fxDate?" ("+fxDate+")":"")+"، والسعر المعتمد بالريال السعودي.","Amounts in other currencies are approximate at the current exchange rate"+(fxDate?" ("+fxDate+")":"")+". The official price is in Saudi riyals (SAR).",l));
+  }
+  sel.addEventListener("change",function(){cur=sel.value;manual=true;render()});
+  optsEl.addEventListener("change",function(e){if(e.target.name==="planopt"){choice=e.target.value;render();var g=box;g.classList.remove("bad")}});
+  form.addEventListener("change",function(e){if(e.target.name==="degree"){degree=e.target.value;choice="";render()}});
+  var ph=document.getElementById("phone");
+  if(ph)ph.addEventListener("input",function(){
+    if(manual)return;
+    var v=ph.value.replace(/^0+/,""),c=DIAL[v.slice(0,3)]||DIAL[v.slice(0,2)]||DIAL[v.slice(0,1)];
+    if(c&&c!==cur&&(c==="SAR"||(rates&&rates[c]))){cur=c;render()}
+  });
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  /* للنموذج: هل الخطة مطلوبة؟ */
+  window.__planRule=function(v){var p=price();return !(degree&&typeof p==="number")||v.length>0};
+  render();loadFx();
+})();
+</script>
+
 <script data-goatcounter="https://iatmsacademy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* أعلام: lipis/flag-icons (MIT) */

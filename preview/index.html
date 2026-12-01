@@ -966,6 +966,7 @@ var PLAN_CONFIG = {
   BASE_CURRENCY: "SAR",
   PRICES: { "دبلوم": 2400, "بكالوريوس": 13000, "ماجستير": 6000, "دكتوراه": 8500 }, /* الأسعار بالريال السعودي */
   CASH_DISCOUNT: 1000,         /* خصم الكاش بالريال */
+  CASH_DISCOUNT_BY_DEGREE: { "دبلوم": 200 }, /* خصم خاص بالكاش لبعض الدرجات */
   TAMARA_URL: "",              /* ضع رابط تمارا هنا ليظهر الزر */
   OFFERS: [                    /* on:true لتفعيل العرض. n = عدد الدفعات */
     { id: "cash",   type: "cash",   on: true },
@@ -1026,9 +1027,10 @@ var PLAN_CONFIG = {
   function amt(n,l){var c=conv(n,l);return sar(n,l)+(c?'<span class="ap"> '+c+'</span>':"")}
   function T(ar,en,l){return l==="ar"?ar:en}
   function offers(){return C.OFFERS.filter(function(o){return o.on})}
+  function cashDiscount(){return (C.CASH_DISCOUNT_BY_DEGREE&&typeof C.CASH_DISCOUNT_BY_DEGREE[degree]==="number")?C.CASH_DISCOUNT_BY_DEGREE[degree]:C.CASH_DISCOUNT}
   function price(){return C.PRICES[degree]}
   function planText(o,p){
-    if(o.type==="cash")return "كاش | "+(p-C.CASH_DISCOUNT)+" ريال بعد خصم "+C.CASH_DISCOUNT+" ريال (السعر "+p+")";
+    if(o.type==="cash")return "كاش | "+(p-cashDiscount())+" ريال بعد خصم "+cashDiscount()+" ريال (السعر "+p+")";
     if(o.type==="inst")return "تقسيط "+o.n+" دفعات | "+o.n+" × "+Math.round(p/o.n*100)/100+" ريال (الإجمالي "+p+")";
     return "تمارا | "+p+" ريال";
   }
@@ -1048,7 +1050,7 @@ var PLAN_CONFIG = {
     var h="";
     offers().forEach(function(o){
       var t,s,tag="";
-      if(o.type==="cash"){t=T("دفع كاش","Pay in full (cash)",l);tag='<span class="tag">'+T("خصم "+sar(C.CASH_DISCOUNT,l),"Save "+sar(C.CASH_DISCOUNT,l),l)+'</span>';s=T("المبلغ: ","Total: ",l)+amt(p-C.CASH_DISCOUNT,l)}
+      if(o.type==="cash"){t=T("دفع كاش","Pay in full (cash)",l);tag='<span class="tag">'+T("خصم "+sar(cashDiscount(),l),"Save "+sar(cashDiscount(),l),l)+'</span>';s=T("المبلغ: ","Total: ",l)+amt(p-cashDiscount(),l)}
       else if(o.type==="inst"){t=T("تقسيط على "+o.n+" دفعات","Pay in "+o.n+" installments",l);s=o.n+" × "+amt(p/o.n,l)}
       else{t=T("تمارا","Tamara",l);s=T("قسّم المبلغ عبر تمارا","Split the payment with Tamara",l)}
       h+='<label><input type="radio" name="planopt" value="'+o.id+'"'+(o.id===choice?" checked":"")+'><span class="po"><b>'+t+tag+'</b><i>'+s+'</i></span></label>';

@@ -69,9 +69,6 @@ button.main:disabled{opacity:.6;cursor:wait}
   <div class="f" data-f="name_ar"><label for="name_ar">الاسم باللغة العربية <span class="req">*</span></label>
     <input type="text" id="name_ar" name="name_ar" autocomplete="name"><div class="error">من فضلك اكتب الاسم بالعربية</div></div>
 
-  <div class="f" data-f="name_en"><label for="name_en">الاسم باللغة الإنجليزية <span class="req">*</span></label>
-    <input type="text" id="name_en" name="name_en" class="ltr" dir="ltr"><div class="error">من فضلك اكتب الاسم بالإنجليزية</div></div>
-
   <div class="f" data-f="phone"><label for="phone">رقم الهاتف المفعل على واتساب <span class="req">*</span></label>
     <input type="tel" id="phone" name="phone" class="ltr" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="966501234567">
     <div class="hint">اكتب الرقم مع رمز الدولة، مثال 966501234567</div>
@@ -83,11 +80,7 @@ button.main:disabled{opacity:.6;cursor:wait}
       <label><input type="radio" name="degree" value="بكالوريوس"><span>بكالوريوس</span></label>
       <label><input type="radio" name="degree" value="ماجستير"><span>ماجستير</span></label>
       <label><input type="radio" name="degree" value="دكتوراه"><span>دكتوراه</span></label>
-      <label class="wide"><input type="radio" name="degree" value="محاضرة مجانية"><span>محاضرة مجانية</span></label>
     </div><div class="error">من فضلك اختر الدرجة</div></div>
-
-  <div class="f" data-f="referrer"><label for="referrer">رقم شخص رشحك لنا <span class="opt">(اختياري)</span></label>
-    <input type="tel" id="referrer" name="referrer" class="ltr" dir="ltr" inputmode="numeric"></div>
 
   <div class="f" data-f="email"><label for="email">البريد الإلكتروني <span class="req">*</span></label>
     <input type="email" id="email" name="email" class="ltr" dir="ltr" autocomplete="email"><div class="error">اكتب بريدًا إلكترونيًا صحيحًا</div></div>
@@ -128,10 +121,8 @@ var CONFIG = {
   WHATSAPP: "201122256076",     // بصيغة دولية بدون +
   ENTRIES: {                            // رقم entry لكل سؤال
     name_ar:     "entry.286905446",
-    name_en:     "entry.417194235",
     phone:       "entry.1408253427",
     degree:      "entry.737273543",
-    referrer:    "entry.1829042169",
     email:       "entry.1420104467",
     country:     "entry.323778916",
     nationality: "entry.630261271",
@@ -148,7 +139,6 @@ var CONFIG = {
   }
   var rules={
     name_ar:function(v){return v.length>1},
-    name_en:function(v){return v.length>1},
     phone:function(v){return /^[0-9]{8,15}$/.test(v)},
     degree:function(v){return !!v},
     email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)},
@@ -156,7 +146,7 @@ var CONFIG = {
     nationality:function(v){return v.length>1}
   };
   function toLatinDigits(s){return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776})}
-  ["phone","referrer"].forEach(function(n){form.elements[n].addEventListener("input",function(e){e.target.value=toLatinDigits(e.target.value).replace(/[\s\-+]/g,"")})});
+  ["phone"].forEach(function(n){form.elements[n].addEventListener("input",function(e){e.target.value=toLatinDigits(e.target.value).replace(/[\s\-+]/g,"")})});
   function validate(){
     var ok=true,first=null;
     Object.keys(rules).forEach(function(n){
@@ -164,8 +154,6 @@ var CONFIG = {
       g.classList.toggle("bad",!good);
       if(!good){ok=false;if(!first)first=g}
     });
-    var rf=val("referrer");
-    if(rf&&!/^[0-9]{6,15}$/.test(rf)){ok=false}
     if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
     return ok;
   }

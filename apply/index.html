@@ -387,6 +387,14 @@ html[dir=rtl] .prog-badge{left:auto;right:10px}
 .plan-tam{margin-top:10px;font-size:14px}
 .plan-tam a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none}
 .plan-na{font-size:15px;color:#4a5a7a}
+.bank{background:#f5f8fe;border:1.5px solid #dbe4f5;border-radius:14px;padding:14px;margin:0 0 16px}
+.bank h3{font-size:17px;color:var(--navy);margin:0 0 4px;line-height:1.5}
+.bank .bk-s{font-size:13.5px;color:#6b7790;margin:0 0 10px}
+.bank .bk-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #dbe4f5;font-size:15px}
+.bank .bk-l{color:#4a5a7a;flex:0 0 auto}
+.bank .bk-v{color:#1b2538;font-weight:700;text-align:end;word-break:break-word;min-width:0}
+.bank .bk-v.ltr{direction:ltr;unicode-bidi:isolate}
+.bank .bk-cp{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;background:var(--navy);color:#fff;border:0;border-radius:12px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
 .f.bad .plan{border-color:var(--err)}
 </style>
 <style>
@@ -483,6 +491,18 @@ Leeds International University</div>
     <input type="hidden" id="plan" name="plan">
     <div class="error" data-ar="من فضلك اختر طريقة الدفع" data-en="Please choose a payment option">من فضلك اختر طريقة الدفع</div>
   </div>
+
+  <div class="bank" id="bankBox">
+  <h3 data-ar="سداد الرسوم بالتحويل البنكي" data-en="Pay fees by bank transfer">سداد الرسوم بالتحويل البنكي</h3>
+  <p class="bk-s" data-ar="حساب الأكاديمية في بنك الراجحي" data-en="Academy account at Al Rajhi Bank">حساب الأكاديمية في بنك الراجحي</p>
+  <div class="bk-r"><span class="bk-l" data-ar="اسم الحساب" data-en="Account name">اسم الحساب</span><span class="bk-v">شركة منارات القيم للتدريب</span></div>
+  <div class="bk-r"><span class="bk-l" data-ar="الفرع" data-en="Branch">الفرع</span><span class="bk-v">56100 – الشعلة، جدة</span></div>
+  <div class="bk-r"><span class="bk-l" data-ar="رقم العميل" data-en="Customer number">رقم العميل</span><span class="bk-v ltr">36895906</span></div>
+  <div class="bk-r"><span class="bk-l" data-ar="رقم الحساب" data-en="Account number">رقم الحساب</span><span class="bk-v ltr">56100-001-0006080561190</span></div>
+  <div class="bk-r"><span class="bk-l" data-ar="رقم الآيبان" data-en="IBAN">رقم الآيبان</span><span class="bk-v ltr" id="bkIban">SA75 8000 0561 6080 1056 1190</span></div>
+  <button type="button" class="bk-cp" id="bkCopy" data-ar="نسخ رقم الآيبان" data-en="Copy IBAN">نسخ رقم الآيبان</button>
+</div>
+<script>(function(){var b=document.getElementById('bkCopy');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('bkIban').textContent.trim();var en=document.documentElement.lang==='en';function ok(){var o=b.textContent;b.textContent=en?'Copied':'تم النسخ';setTimeout(function(){b.textContent=o},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}})})();</script>
 
   <div class="f" data-f="email"><label for="email"><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span> <span class="req">*</span></label>
     <input type="email" id="email" name="email" class="ltr" dir="ltr" autocomplete="email"><div class="error" data-ar="اكتب بريدًا إلكترونيًا صحيحًا" data-en="Please enter a valid email address">اكتب بريدًا إلكترونيًا صحيحًا</div></div>
